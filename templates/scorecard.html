@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interview Scorecard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f3f4f6;
+        }
+
+        .header {
+            background: #4f46e5;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .card {
+            width: 700px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        h3 {
+            border-bottom: 2px solid #eee;
+            padding-bottom: 5px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        .scores p {
+            font-size: 16px;
+            margin: 6px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #4f46e5;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .btn:hover {
+            background: #4338ca;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>Interview Scorecard</h2>
+</div>
+
+<div class="card">
+
+    <p><b>Name:</b> {{ name }}</p>
+    <p><b>Role:</b> {{ role }}</p>
+
+    <h3>Scores</h3>
+    <div class="scores">
+        <p>Clarity: {{ scores.clarity }}/10</p>
+        <p>Technical Accuracy: {{ scores.technical_accuracy }}/10</p>
+        <p>Completeness: {{ scores.completeness }}/10</p>
+        <p>Confidence: {{ scores.confidence }}/10</p>
+    </div>
+
+    <h3>Strengths</h3>
+    <ul>
+    {% for s in scores.strengths %}
+        <li>{{ s }}</li>
+    {% endfor %}
+    </ul>
+
+    <h3>Improvements</h3>
+    <ul>
+    {% for i in scores.improvements %}
+        <li>{{ i }}</li>
+    {% endfor %}
+    </ul>
+
+    <h3>Feedback</h3>
+    <p>{{ scores.feedback }}</p>
+
+    <br><br>
+<a href="/download">
+    <button>Download Report</button>
+</a>
+
+    <a href="/" class="btn">Start Again</a>
+
+</div>
+
+</body>
+</html>
