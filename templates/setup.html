@@ -65,14 +65,14 @@
 
     <form method="POST">
         Name:<br>
-        <input name="name" required><br><br>
+        <input name="name" value="{{ name }}"><br><br>
+
 
         Role:<br>
-        <input name="role" required><br><br>
+        <input name="role" value="{{ role }}"><br><br>
 
         Resume (optional):<br>
-        <textarea name="resume_text" rows="6"
-            placeholder="Paste your resume or experience summary here..."></textarea>
+        <textarea name="resume_text">{{ resume_text }}</textarea>
 
         <button type="submit">Start Interview</button>
     </form>

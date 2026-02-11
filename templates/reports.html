@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interview Reports</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #fafafa;
+            padding: 40px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 80%;
+            margin: auto;
+            background: white;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #f3f3f3;
+        }
+
+        h2 {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Interview History</h2>
+
+<table>
+    <tr>
+        <th>Clarity</th>
+        <th>Technical</th>
+        <th>Completeness</th>
+        <th>Confidence</th>
+    </tr>
+
+    {% for i in interviews %}
+    <tr>
+        <td>{{ i[0] }}</td>
+        <td>{{ i[1] }}</td>
+        <td>{{ i[2] }}</td>
+        <td>{{ i[3] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard — SkillArena</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+
+            background:
+                radial-gradient(circle at 20% 20%, #fff3ee, transparent 40%),
+                radial-gradient(circle at 80% 10%, #ffe9e2, transparent 40%),
+                #f6f6f7;
+
+            color: #2b2b2b;
+        }
+
+        .nav-wrapper {
+            position: fixed;
+            top: 24px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .navbar {
+            display: flex;
+            gap: 18px;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(10px);
+            padding: 10px 18px;
+            border-radius: 999px;
+            border: 1px solid #ececec;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #444;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .navbar a:hover {
+            color: #c2412d;
+        }
+
+        .container {
+            width: 900px;
+            margin: auto;
+            padding-top: 120px;
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #777;
+        }
+
+        .quote {
+            margin-top: 15px;
+            color: #d97757;
+            font-style: italic;
+        }
+
+        /* STATS */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-top: 40px;
+        }
+
+        .stat {
+            background: white;
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid #eee;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #222;   /* ALL STATS BLACK */
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: #777;
+        }
+
+        /* ACTIONS */
+        .actions {
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .action {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid #eee;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .action:hover {
+            transform: translateY(-4px);
+            border-color: #f1b5a7;
+            background: #fff7f5;
+        }
+
+        .action-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #c2412d;   /* ACTIONS RED */
+        }
+
+        .action-desc {
+            color: #777;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="nav-wrapper">
+    <div class="navbar">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/setup">Interview</a>
+        <a href="/resume">Resume</a>
+        <a href="/learn">Learn</a>
+        <a href="/reports">Reports</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+    <h1>Welcome, {{ session.name }}</h1>
+    <div class="subtitle">Your interview preparation workspace</div>
+    <div class="quote" id="quote"></div>
+
+    <div class="stats">
+        <div class="stat">
+    <div class="stat-value">{{ interview_count }}</div>
+    <div class="stat-label">Interviews Taken</div>
+</div>
+
+<div class="stat">
+    <div class="stat-value">{{ avg_score }}</div>
+    <div class="stat-label">Average Score</div>
+</div>
+
+       <div class="stat">
+    <div class="stat-value">{{ strongest }}</div>
+    <div class="stat-label">Strongest Area</div>
+</div>
+
+<div class="stat">
+    <div class="stat-value">{{ weakest }}</div>
+    <div class="stat-label">Focus Area</div>
+</div>
+
+    </div>
+
+    <div class="actions">
+        <div class="action" onclick="location.href='/setup'">
+            <div class="action-title">Start Interview</div>
+            <div class="action-desc">Practice with AI interviewer</div>
+        </div>
+
+        <div class="action" onclick="location.href='/resume'">
+            <div class="action-title">Upload Resume</div>
+            <div class="action-desc">Generate personalized questions</div>
+        </div>
+
+        <div class="action" onclick="location.href='/reports'">
+            <div class="action-title">Reports</div>
+            <div class="action-desc">View performance history</div>
+        </div>
+
+        <div class="action" onclick="location.href='/schedule'">
+            <div class="action-title">Schedule Interview</div>
+            <div class="action-desc">Track upcoming interviews</div>
+        </div>
+    </div>
+</div>
+
+<script>
+const quotes = [
+    "Preparation builds confidence.",
+    "Every interview is progress.",
+    "Consistency beats talent.",
+    "Clarity wins interviews.",
+    "Practice creates mastery."
+];
+
+document.getElementById("quote").innerText =
+    quotes[Math.floor(Math.random() * quotes.length)];
+</script>
+
+</body>
+</html>

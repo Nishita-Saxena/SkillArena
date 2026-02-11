@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interview Scheduler</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            padding: 20px;
+            display: flex;
+            gap: 30px;
+        }
+
+        #calendar {
+            width: 70%;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .sidebar {
+            width: 30%;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .popup {
+    display: none;
+    position: fixed;
+    top: 35%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    z-index: 9999;
+    width: 280px;
+}
+
+.selected-date {
+    background-color: #ffe4d6 !important;
+    border-radius: 6px;
+}
+    </style>
+</head>
+
+<body>
+
+<div id="calendar"></div>
+
+<div class="sidebar">
+    <h3>Saved Interviews</h3>
+    <ul id="interviewList"></ul>
+</div>
+
+<div id="popup" class="popup">
+    <form id="eventForm">
+        <input type="hidden" id="selectedDate">
+
+        <label>Company</label>
+        <input id="company" required style="width:100%; padding:6px;">
+
+        <br><br>
+
+        <button type="submit">Save</button>
+        <button type="button" onclick="closePopup()">Cancel</button>
+    </form>
+</div>
+
+<div id="savedPopup" class="popup" style="display:none;">
+    Interview saved ✓
+</div>
+<script>
+function closePopup() {
+    document.getElementById("popup").style.display = "none";
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+
+    const calendar = new FullCalendar.Calendar(
+        document.getElementById('calendar'),
+        {
+            initialView: 'dayGridMonth',
+
+            dateClick: function(info) {
+
+                document.querySelectorAll('.selected-date')
+                    .forEach(el => el.classList.remove('selected-date'));
+
+                info.dayEl.classList.add("selected-date");
+
+                document.getElementById("popup").style.display = "block";
+                document.getElementById("selectedDate").value = info.dateStr;
+            }
+
+
+        }
+    );
+
+    calendar.render();
+
+        document.getElementById("eventForm").onsubmit = async function(e) {
+        e.preventDefault();
+
+        const date = document.getElementById("selectedDate").value;
+        const company = document.getElementById("company").value;
+
+        await fetch("/add_interview", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({date, company})
+        });
+
+        closePopup();
+
+        const saved = document.getElementById("savedPopup");
+        saved.style.display = "block";
+
+        setTimeout(() => {
+            saved.style.display = "none";
+            location.reload();
+        }, 1500);
+    };
+
+});
+
+async function loadInterviews() {
+    const res = await fetch("/get_interviews");
+    const data = await res.json();
+
+    const list = document.getElementById("interviewList");
+    list.innerHTML = "";
+
+    data.data.forEach(item => {
+        const li = document.createElement("li");
+        li.innerText = `${item[0]} — ${item[1]}`;
+        list.appendChild(li);
+    });
+}
+
+loadInterviews();
+
+</script>
+
+</body>
+</html>

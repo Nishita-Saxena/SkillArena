@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Signup — Skill Arena</title>
+
+    <style>
+body{
+    margin:0;
+    font-family: "Inter", Arial, sans-serif;
+    background: radial-gradient(circle at 20% 30%, #fff6f2, transparent),
+                radial-gradient(circle at 80% 70%, #ffe9e2, transparent),
+                #fafafa;
+}
+
+/* CENTER CONTAINER */
+.container{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* CARD */
+.card{
+    background:white;
+    padding:40px;
+    border-radius:18px;
+    width:380px;
+    box-shadow:0 20px 45px rgba(0,0,0,0.08);
+}
+
+/* TITLE */
+h2{
+    margin-top:0;
+    margin-bottom:25px;
+    font-size:26px;
+}
+
+/* LABEL */
+label{
+    font-size:13px;
+    color:#666;
+    display:block;
+    margin-bottom:6px;
+}
+
+/* INPUT */
+input{
+    width:100%;
+    padding:12px;
+    margin-bottom:16px;
+    border-radius:8px;
+    border:1px solid #e6e6e6;
+    font-size:14px;
+    transition:0.2s;
+}
+
+input:focus{
+    outline:none;
+    border-color:#e4572e;
+    box-shadow:0 0 0 3px rgba(228,87,46,0.12);
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(135deg,#ff6a3d,#e4572e);
+    color:white;
+    font-size:15px;
+    cursor:pointer;
+    box-shadow:0 10px 25px rgba(228,87,46,0.25);
+    transition:0.2s;
+}
+
+button:hover{
+    transform:translateY(-1px);
+}
+
+/* FOOT TEXT */
+.footer{
+    margin-top:14px;
+    font-size:13px;
+    color:#666;
+    text-align:center;
+}
+
+.footer a{
+    color:#e4572e;
+    text-decoration:none;
+}
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="card">
+
+<h2>Create Account</h2>
+
+<form method="POST">
+
+<label>Full Name</label>
+<input name="name" placeholder="your name" required>
+
+<label>Email</label>
+<input name="email" placeholder="your_id@email.com" required>
+
+<label>Password</label>
+<input name="password" type="password" required>
+
+<label>Target Role</label>
+<input name="role" placeholder="Frontend Developer" required>
+
+<label>Experience</label>
+<input name="experience" placeholder="Beginner / 1 year / etc" required>
+
+<button type="submit">Signup</button>
+
+</form>
+
+<div class="footer">
+Already have an account? <a href="/login">Login</a>
+</div>
+
+</div>
+</div>
+
+</body>
+</html>
